@@ -1,0 +1,5 @@
+# GitHub Pages builds this site with Jekyll.
+# index.html and assets/ have no front matter, so Jekyll copies them unchanged.
+# README.md is repository documentation, not part of the published site.
+exclude:
+  - README.md

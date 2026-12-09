@@ -21,7 +21,7 @@ GitHub Pages etkinleştirildiğinde politika şu adreste yayımlanacaktır:
 3. Branch olarak `main`, klasör olarak `/ (root)` seçip kaydedin.
 4. Yayın tamamlandıktan sonra yukarıdaki adresi kontrol edin.
 
-Depodaki boş `.nojekyll` dosyası, GitHub Pages'in Jekyll işlemesini devre dışı bırakır ve dosyaların olduğu gibi sunulmasını sağlar.
+Site GitHub Pages'in Jekyll derlemesiyle yayınlanır. `index.html` ve `assets/` dosyalarında front matter olmadığından Jekyll bunları olduğu gibi kopyalar. `_config.yml` içindeki `exclude` listesi bu README dosyasını yayındaki siteden çıkarır; README yalnız GitHub depo sayfasında görünür.
 
 ## Teknoloji
 
@@ -37,7 +37,7 @@ Depodaki boş `.nojekyll` dosyası, GitHub Pages'in Jekyll işlemesini devre dı
 ├── assets/
 │   └── css/
 │       └── style.css     # Site stilleri
-├── .nojekyll
+├── _config.yml         # Jekyll ayarı: README.md siteye konmaz
 └── README.md
 ```
 
