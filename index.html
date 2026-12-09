@@ -35,7 +35,7 @@
       <h1>Gizlilik Politikası</h1>
       <p class="lead">Bu politika, SEU Studios tarafından geliştirilen CepArşiv uygulamasının hangi bilgileri işlediğini, bu bilgileri cihazda nasıl şifreleyerek sakladığını ve verileriniz üzerinde hangi kontrollere sahip olduğunuzu açıklar.</p>
       <ul class="meta">
-        <li><strong>Son güncelleme:</strong> <time datetime="2026-12-07">7 Aralık 2026</time></li>
+        <li><strong>Son güncelleme:</strong> <time datetime="2026-12-09">9 Aralık 2026</time></li>
         <li><strong>Uygulama paketi:</strong> com.seustudios.ceparsiv</li>
       </ul>
     </div>
@@ -70,7 +70,7 @@
 
       <section id="nasil-calisir" aria-labelledby="nasil-calisir-baslik">
         <h2 id="nasil-calisir-baslik">2. CepArşiv Nasıl Çalışır?</h2>
-        <p>CepArşiv; eşya ve belge arşivi, çevrimdışı fatura inceleme (OCR), belge tarama, barkod ve QR etiket yönetimi, konum/oda takibi, yerel hatırlatmalar, envanter raporlama ve parola korumalı şifreli yedekleme özellikleri sunan kişisel bir arşiv uygulamasıdır.</p>
+        <p>CepArşiv; eşya ve belge arşivi, çevrimdışı fatura inceleme (OCR), belge tarama, barkod ve QR etiket yönetimi, konum/oda takibi, yerel hatırlatmalar, belge içi arama, envanter ve hasar/sigorta raporlama, parola korumalı şifreli yedekleme ve isteğe bağlı otomatik yedekleme özellikleri sunan kişisel bir arşiv uygulamasıdır.</p>
         <ul>
           <li>Uygulamada kullanıcı hesabı oluşturma veya oturum açma bulunmaz.</li>
           <li>SEU Studios'un işlettiği, kullanıcı belgelerini veya arşiv kayıtlarını saklayan bir bulut sistemi ya da merkezi sunucu yoktur.</li>
@@ -100,22 +100,27 @@
         <ul>
           <li>Hatırlatma başlığı, türü, tarihi, saati, tekrarlama bilgisi, notu, tamamlanma durumu ve isteğe bağlı ilişkili eşya veya belge</li>
         </ul>
+        <h3>Belge metni</h3>
+        <ul>
+          <li>Belge içi arama için kayıtlı PDF ve görsel belgelerden cihazda çıkarılan yazı (normalleştirilmiş metnin ilk 4000 karakteri)</li>
+        </ul>
         <h3>Düzenleme ve yerel tercihler</h3>
         <ul>
           <li>Oluşturduğunuz kategoriler ve etiketler</li>
-          <li>Uygulama kilidi ayarı, uygulama dili, tasarım/tema tercihi, CSV ayırıcı tercihi, ana ekran widget görünüm tercihleri ve son yedekleme/geri yükleme zaman damgaları</li>
+          <li>Uygulama kilidi ayarı, uygulama dili, tasarım/tema tercihi, CSV ayırıcı tercihi, ana ekran widget görünüm tercihleri, son yedekleme/geri yükleme zaman damgaları ve isteğe bağlı otomatik yedek ayarı (seçtiğiniz klasörün erişim izni ve Android Keystore ile şifrelenmiş otomatik yedek parolası)</li>
         </ul>
-        <p>Bu bilgiler size arşiv, arama, konum ve QR takibi, çevrimdışı fatura inceleme, hatırlatma, raporlama ve yedekleme işlevlerini sunmak için yalnızca cihazınızda işlenir.</p>
+        <p>Bu bilgiler size arşiv, arama, konum ve QR takibi, çevrimdışı fatura inceleme, hatırlatma, raporlama ve yedekleme işlevlerini sunmak için yalnızca cihazınızda işlenir. Eşya formundaki ad, kategori ve marka önerileri de yalnızca uygulamadaki yerleşik listelerden ve daha önce girdiğiniz kayıtlardan cihazda üretilir.</p>
       </section>
 
       <section id="cihazda-saklama" aria-labelledby="cihazda-saklama-baslik">
         <h2 id="cihazda-saklama-baslik">4. Verilerin Cihazda Saklanması ve Şifreleme</h2>
         <p>CepArşiv verileri yalnızca cihazınızda ve uygulama katmanında şifrelenerek saklar:</p>
         <ul>
-          <li><strong>Şifreli yerel veritabanı:</strong> Eşya, belge üstverisi, garanti, servis kaydı, konum, hatırlatma, kategori ve etiket kayıtları uygulamanın özel alanında <strong>SQLCipher (AES-256)</strong> ile şifrelenen veritabanında tutulur.</li>
+          <li><strong>Şifreli yerel veritabanı:</strong> Eşya, belge üstverisi, belge içi arama metni, garanti, servis kaydı, konum, hatırlatma, kategori ve etiket kayıtları uygulamanın özel alanında <strong>SQLCipher (AES-256)</strong> ile şifrelenen veritabanında tutulur.</li>
           <li><strong>Şifreli dosya kasası:</strong> Uygulamaya eklenen belge kopyaları (<code>files/documents</code>) ve eşya kapak görselleri (<code>item_covers</code>, <code>item_thumbnails</code>) parça doğrulamalı <strong>CPARDOC1 (AES-256-GCM)</strong> biçiminde şifrelenerek saklanır.</li>
           <li><strong>Anahtar yönetimi:</strong> Kasa anahtar kökü (<code>VMK</code>), Android Keystore (<code>AES/GCM/NoPadding</code>) donanım/sistem anahtarıyla sarılır ve otomatik bulut yedeği dışında tutulan özel uygulama alanında (<code>noBackupFilesDir</code>) saklanır.</li>
-          <li><strong>Geçici dosyalar ve okuma kopyaları:</strong> Kamerayla çekim, belge tarama, içe aktarma veya belgeyi harici bir görüntüleyici uygulamada açma sırasında önbellekte kısa süreli geçici dosyalar oluşabilir. Harici görüntüleme için oluşturulan geçici okuma kopyaları uygulama kilitlendiğinde, her uygulama açılışında ve depolama temizliğinde kaldırılır; yeni açılışlarda 15 dakikadan eski kopyalar ayrıca ayıklanır.</li>
+          <li><strong>Uygulama içi görüntüleyici:</strong> PDF ve görsel belgeler uygulamanın kendi görüntüleyicisinde, harici bir uygulamaya geçici kopya verilmeden açılabilir.</li>
+          <li><strong>Geçici dosyalar ve okuma kopyaları:</strong> Kamerayla çekim, belge tarama, içe aktarma veya belgeyi harici bir görüntüleyici uygulamada açma sırasında önbellekte kısa süreli geçici dosyalar oluşabilir. Harici görüntüleme için oluşturulan geçici okuma kopyaları, Uygulama Kilidi kapalı olsa da uygulamadan her çıkışınızda, her uygulama açılışında ve depolama temizliğinde kaldırılır; yeni açılışlarda 15 dakikadan eski kopyalar ayrıca ayıklanır. Kamera çekimleri ve taranan sayfalar belge olarak kaydedildiğinde, kaydedilmezlerse en geç bir gün sonra uygulama açılışında silinir.</li>
         </ul>
         <p class="note">Veritabanı ve dosya şifrelemesi, Uygulama Kilidi ayarından bağımsız olarak cihazınızda her zaman etkindir.</p>
       </section>
@@ -127,6 +132,8 @@
         <p>Barkod ve QR okuyucular kamera karelerini <strong>CameraX (<code>1.7.0</code>)</strong>, uygulamayla paketlenmiş <strong>Google ML Kit Barcode Scanning (<code>17.3.0</code>)</strong> ve yerel <strong>ZXing Core (<code>3.5.4</code>)</strong> ile cihaz belleğinde anlık olarak işler; kareleri diske kaydetmez ve harici ürün veritabanlarına internet sorgusu göndermez. Ürün barkodu okuyucusunda yalnızca yerel CameraX manuel yakınlaştırma düğmesi kullanılır; ML Kit'in <strong>otomatik yakınlaştırma (auto zoom)</strong> özelliği uygulamada etkin değildir. Sistem kamerasıyla çekilen belge veya kapak fotoğrafı yalnızca onaylayıp kaydettiğinizde şifreli arşive kopyalanır; vazgeçilen çekimler silinir.</p>
         <h3>Çevrimdışı fatura inceleme ve OCR (Paketli / Bundled SDK)</h3>
         <p>"Faturadan Bilgi Al" özelliği PDF dosyalarındaki mevcut metin katmanını yerel <strong>PDFBox-Android (<code>2.0.27.0</code>)</strong> ile, görsel veya taranmış sayfaları ise uygulamayla birlikte paketlenmiş (bundled) <strong>Google ML Kit Text Recognition (<code>16.0.1</code>)</strong> modeliyle kendi uygulama süreci içinde cihazda okur. Çıkarılan satıcı, tutar, garanti veya ürün bilgileri yalnızca cihaz içinde forma aktarılır ve hiçbir sunucuya gönderilmez.</p>
+        <p>Faturada e-Arşiv veya e-Fatura karekodu varsa, karekod aynı paketli <strong>ML Kit Barcode Scanning</strong> modeliyle cihazda okunur; içindeki fatura numarası, tarih, tutar ve vergi bilgileri yalnızca forma aktarılır.</p>
+        <p><strong>Belge içi arama:</strong> Kayıtlı belgelerin yazısı aynı yerel bileşenlerle (PDFBox ve paketli ML Kit Text Recognition) arka planda, cihazda okunur. Normalleştirilmiş metnin ilk 4000 karakteri şifreli veritabanında saklanır ve şifreli <code>.cepyedek</code> yedeğine dahil edilir; hiçbir yere gönderilmez. Belge silindiğinde metni de silinir.</p>
         <h3>Belge tarama (Google Play Hizmetleri / Thin SDK)</h3>
         <p>"Belge tara" seçeneği cihazınızdaki Google Play Hizmetleri (<code>GmsCore</code>) sürecinde çalışan ince (thin) <strong>Google ML Kit Document Scanner (<code>play-services-mlkit-document-scanner:16.0.0</code>)</strong> bileşenini kullanır; taranan JPEG sayfalar cihaz üzerinde yerel PDF'e dönüştürülür. Google Play Hizmetleri ilk kullanımda veya güncelleme gerektiğinde tarayıcı modüllerini kendi altyapısı üzerinden indirebilir. Google'ın resmî açıklamasına göre belge görüntüleri ve çıktılar cihazda işlenir ve Google sunucularına gönderilmez; ancak <code>GmsCore</code> kapalı kaynaklı bir sistem bileşeni olduğundan çalışma zamanındaki iç ağ ve modül davranışı CepArşiv kaynak kodundan bağımsız olarak kesin biçimde doğrulanamaz.</p>
         <h3>Veri toplama, tanılama, paylaşım ve aktarım güvenliği ayrımı</h3>
@@ -149,6 +156,7 @@
       <section id="ucuncu-taraf" aria-labelledby="ucuncu-taraf-baslik">
         <h2 id="ucuncu-taraf-baslik">6. Üçüncü Taraf Uygulamalar ve Dosya Seçimi</h2>
         <p>Belge, fotoğraf veya CSV tablosu eklerken Android sistem fotoğraf/dosya seçicisini kullanırsınız. CepArşiv yalnızca sizin seçtiğiniz dosyayı okur, diğer dosyalarınızı taramaz ve kaynak dosyayı şifreli kasaya kopyaladıktan sonra olası kalıcı URI okuma izinlerini serbest bırakır. Kaynak dosya seçtiğiniz konumda kalır.</p>
+        <p>Başka bir uygulamadan <strong>Paylaş &gt; CepArşiv</strong> ile PDF veya fotoğraf gönderdiğinizde CepArşiv yalnızca paylaşılan dosyayı okur ve belge ekleme ekranında açar; dosya siz kaydedene kadar arşive eklenmez. Uygulama Kilidi açıksa dosya, kimlik doğrulamasından sonra gösterilir.</p>
         <p>Bir belgeyi harici görüntüleyicide açtığınızda ya da PDF/CSV raporu veya QR etiketi paylaştığınızda dosya, <code>FileProvider</code> üzerinden yalnızca seçtiğiniz hedef uygulamaya geçici okuma izniyle aktarılır.</p>
         <p>Seçtiğiniz bulut depolama sağlayıcıları ve harici görüntüleyici/paylaşım uygulamaları SEU Studios tarafından işletilmez; bu uygulamaların açılan veya kaydedilen kopyaları nasıl işlediği kendi gizlilik politikalarına ve ayarlarına tabidir.</p>
       </section>
@@ -156,9 +164,9 @@
       <section id="bildirim-biyometri" aria-labelledby="bildirim-biyometri-baslik">
         <h2 id="bildirim-biyometri-baslik">7. Bildirimler, Biyometri ve Ana Ekran Widget'ı</h2>
         <h3>Hatırlatma bildirimleri</h3>
-        <p>Hatırlatmalar cihazın yerel <code>AlarmManager</code> ve bildirim sistemiyle gösterilir; uzak push bildirim servisi kullanılmaz. Bildirim izni vermemeniz hatırlatmaların kaydedilmesini engellemez; tam zamanlı alarm izni verilmezse sistem hatırlatmayı yakın uygun zamanda gösterebilir. Bildirimler <code>VISIBILITY_PRIVATE</code> olarak oluşturulur; Uygulama Kilidi etkin olduğunda kilit ekranında ayrıntılar yerine yalnızca genel bir uyarı metni (<em>"CepArşiv Hatırlatma"</em>) gösterilir.</p>
+        <p>Hatırlatmalar cihazın yerel <code>AlarmManager</code> ve bildirim sistemiyle gösterilir; uzak push bildirim servisi kullanılmaz. Bildirim izni vermemeniz hatırlatmaların kaydedilmesini engellemez; bu durumda hatırlatmalar yalnızca uygulama içinde görünür. CepArşiv tam zamanlı alarm izni istemez; hatırlatmalar sistemin pil dostu alarmıyla gösterilir ve birkaç dakika sapabilir. Telefon kapalıyken zamanı geçen hatırlatmalar bir sonraki açılışta tek bir özet bildirimiyle bildirilir. Garanti için seçtiğiniz süre öncesine ek olarak isteğe bağlı 7 gün önce ve bitiş günü hatırlatmaları da yalnızca cihazda kurulur. Bildirimler <code>VISIBILITY_PRIVATE</code> olarak oluşturulur; Uygulama Kilidi etkin olduğunda kilit ekranında ayrıntılar yerine yalnızca genel bir uyarı metni (<em>"CepArşiv Hatırlatma"</em>) gösterilir.</p>
         <h3>Biyometrik doğrulama ve ekran koruması</h3>
-        <p>Uygulama Kilidi açıldığında kimlik doğrulama işletim sisteminin yerel <code>BiometricPrompt</code> ve ekran kilidi arayüzüyle yapılır; CepArşiv parmak izi, yüz veya diğer biyometrik verilerinize erişmez. Uygulama Kilidi etkin olduğunda uygulama ve widget yapılandırma pencerelerinde ekran görüntüsü alma ve Son Uygulamalar önizlemesi (<code>FLAG_SECURE</code>) engellenir.</p>
+        <p>Uygulama Kilidi açıldığında kimlik doğrulama işletim sisteminin yerel <code>BiometricPrompt</code> ve ekran kilidi arayüzüyle yapılır; CepArşiv parmak izi, yüz veya diğer biyometrik verilerinize erişmez. Uygulama Kilidi etkin olduğunda uygulama ve widget yapılandırma pencerelerinde ekran görüntüsü alma ve Son Uygulamalar önizlemesi (<code>FLAG_SECURE</code>) her zaman engellenir. Uygulama Kilidi kapalıyken bu koruma <strong>Ayarlar &gt; Gizlilik ve güvenlik &gt; Ekran görüntüsü koruması</strong> ile ayrıca açılabilir.</p>
         <h3>Ana ekran widget'ı ve kısayollar</h3>
         <p>İsteğe bağlı ana ekran widget'ı yalnızca cihazınızdaki yerel verileri okur. Uygulama Kilidi etkinse widget varsayılan olarak eşya ve hatırlatma başlıklarını gizleyip yalnızca toplam özet sayıları gösterir; widget ayarlarından başlıkları her zaman gizleme veya gösterme tercihini değiştirebilirsiniz. Widget yapılandırma ekranı ile widget/uygulama simgesi kısayolları Uygulama Kilidi doğrulamasını atlamaz.</p>
       </section>
@@ -173,7 +181,11 @@
           <li>Belgeleri önbellekte düz metin kopyası üretmeden doğrudan akışla şifreler; yedek veya geri yükleme sırasında dahili alanda tutulan geçici veritabanı çalışma dosyası işlem sonunda ve açılışta silinir.</li>
         </ul>
         <p>Parolanız uygulama tarafından saklanmaz ve SEU Studios'un kurtarma sunucusu yoktur; parolayı unutursanız yedeği açmak mümkün değildir. Geri yükleme, yedek doğrulanıp önizlendikten sonra onayınızla atomik olarak uygulanır; kesinti olursa önceki arşivinize geri dönülür.</p>
+        <h3>İsteğe bağlı otomatik yedek</h3>
+        <p>Yedekleme ekranından otomatik yedeği açarsanız, Android klasör seçicisiyle seçtiğiniz klasöre uygulamadan çıkarken, son otomatik yedek 7 günden eskiyse ve arşivde kayıt varsa aynı şifreli <code>.cepyedek</code> dosyası yazılır. En yeni 3 otomatik yedek tutulur; CepArşiv yalnızca kendi oluşturduğu ve adı <code>CepArsiv-auto-</code> ile başlayan dosyaları siler, elle aldığınız yedeklere dokunmaz.</p>
+        <p>Yedeğin size sorulmadan alınabilmesi için belirlediğiniz otomatik yedek parolası cihazda, uygulamaya ait bir Android Keystore anahtarıyla şifrelenerek saklanır; düz metin olarak yazılmaz ve Android sistem yedeğine dahil edilmez. Otomatik yedeği kapattığınızda veya arşivi tamamen sıfırladığınızda saklanan parola ve klasör izni silinir; klasördeki yedek dosyaları yerinde kalır. Seçtiğiniz klasör bir bulut depolama uygulamasına aitse dosyayı o uygulama kendi ayarlarına göre eşitler; CepArşiv internete bağlanmaz.</p>
         <h3>Şifresiz dışa aktarımlar (Raporlar ve QR etiketleri)</h3>
+        <p><strong>Hasar ve sigorta raporu:</strong> Seçtiğiniz ev veya oda için oluşturduğunuz bu PDF; eşyaların kapak fotoğraflarını (cihazda çözülerek), kategori, marka, model, seri numarası, alış tarihi ve fiyatı, garanti bitişi, konum ve bağlı belge adlarını şifresiz olarak içerir. Rapor yalnızca siz "Kaydet" veya "Paylaş" dediğinizde oluşturulur ve sizin seçtiğiniz yere gider.</p>
         <p>Kendi isteğinizle oluşturduğunuz <strong>PDF Envanter Cetveli</strong> ve <strong>CSV dışa aktarım dosyaları</strong> yazdırılabilmesi ve tablo yazılımlarında açılabilmesi için şifrelenmez; seçtiğiniz filtrelere göre eşya adı, kategori, marka/model, barkod, seri numarası, satın alma tarihi ve fiyatı, garanti durumu, konum, bağlı belge başlıkları ve (CSV'de) notları okunabilir metin olarak içerir.</p>
         <p>Eşya, oda ve saklama kutusu için üretilen <strong>QR etiketleri ve toplu A4 sayfaları</strong> da şifresiz PNG veya PDF olarak oluşturulur; ancak bunlarda yalnızca etiketin adı, konumu ve dahili CepArşiv kodu bulunur (satın alma fiyatı, fatura tutarı veya belge içeriği yazılmaz). Paylaşım için önbellekte üretilen geçici çıktı dosyaları otomatik temizlenir; dışa kaydettiğiniz kopyaların güvenliği sizin ve seçtiğiniz hedefin sorumluluğundadır.</p>
         <h3>Android sistem yedeği</h3>
@@ -186,7 +198,7 @@
         <ul>
           <li>Eşya, belge, garanti, servis kaydı, konum ve hatırlatmaları uygulama içinden tek tek veya çoklu seçimle silebilirsiniz.</li>
           <li>Bir eşyayı sildiğinizde ona bağlı belgeler ve hatırlatmalar otomatik silinmeyebilir; eşya ile bağlantıları kaldırılır. Bir belgeyi sildiğinizde, yönetilen şifreli dosya başka bir kayıt tarafından kullanılmıyorsa silinir. Arşivleme silme değildir.</li>
-          <li><strong>Ayarlar &gt; Depolama ve veri sıfırlama:</strong> Yönetilen belge ve kapak dosyalarını tek tek inceleyip silebilir veya çift onaylı <strong>"Tüm Yerel Arşivi Sıfırla"</strong> seçeneğiyle tüm veritabanı kayıtlarını, yönetilen belgeleri, kapak fotoğraflarını, geçici önbelleği, widget yapılandırmasını ve yedek/geri yükleme zaman damgalarını tek işlemde kaldırabilirsiniz; bu işlem veritabanını yeniden düzenleyip WAL günlüğünü de temizler. (Uygulama kilidi, dil, tema, CSV ayırıcı tercihi ve kasa anahtar kökü uygulama içi sıfırlamada korunur.)</li>
+          <li><strong>Ayarlar &gt; Depolama ve veri sıfırlama:</strong> Yönetilen belge ve kapak dosyalarını tek tek inceleyip silebilir veya çift onaylı <strong>"Tüm Yerel Arşivi Sıfırla"</strong> seçeneğiyle tüm veritabanı kayıtlarını, yönetilen belgeleri, kapak fotoğraflarını, geçici önbelleği, widget yapılandırmasını, yedek/geri yükleme zaman damgalarını ve otomatik yedek ayarını (saklanan parola ve klasör izni; klasördeki yedek dosyaları kalır) tek işlemde kaldırabilirsiniz; bu işlem veritabanını yeniden düzenleyip WAL günlüğünü de temizler. (Uygulama kilidi, dil, tema, CSV ayırıcı tercihi ve kasa anahtar kökü uygulama içi sıfırlamada korunur.)</li>
           <li>Android ayarlarından uygulama verilerini temizlemek veya uygulamayı kaldırmak, uygulamaya özel alandaki tüm yerel verileri ve anahtar başlığını kaldırır.</li>
           <li>Daha önce dışa aktardığınız <code>.cepyedek</code>, PDF, CSV veya QR etiket dosyaları ile içe aktarırken seçtiğiniz orijinal kaynak dosyalar CepArşiv tarafından silinmez; bunları bulundukları yerden ayrıca silmeniz gerekir.</li>
         </ul>
@@ -199,8 +211,8 @@
         <ul>
           <li>Verileriniz Android'in uygulama alanı yalıtımı ile diğer uygulamalardan ayrılır.</li>
           <li>Yerel veritabanı (<code>SQLCipher AES-256</code>), yönetilen belgeler ve kapak fotoğrafları (<code>CPARDOC1 AES-256-GCM</code>) ile kasa anahtar kökü (Android Keystore) cihazda kalıcı olarak şifrelenir.</li>
-          <li>Uygulama Kilidi isteğe bağlı bir erişim kontrolüdür; depolama şifrelemesi ondan bağımsız olarak her zaman etkindir. Kilit açıkken biyometrik/ekran kilidi doğrulaması, <code>FLAG_SECURE</code>, kilit ekranı bildirim maskelemesi ve widget başlık gizleme devreye girer.</li>
-          <li>Manuel <code>.cepyedek</code> yedekleri <code>Argon2id + AES-256-GCM</code> ile parolanızla şifrelenir.</li>
+          <li>Uygulama Kilidi isteğe bağlı bir erişim kontrolüdür; depolama şifrelemesi ondan bağımsız olarak her zaman etkindir. Kilit açıkken biyometrik/ekran kilidi doğrulaması, <code>FLAG_SECURE</code>, kilit ekranı bildirim maskelemesi ve widget başlık gizleme devreye girer. Ekran görüntüsü koruması kilit kapalıyken de ayrıca açılabilir.</li>
+          <li>Manuel ve otomatik <code>.cepyedek</code> yedekleri <code>Argon2id + AES-256-GCM</code> ile parolanızla şifrelenir; otomatik yedek parolası cihazda Android Keystore anahtarıyla şifreli saklanır.</li>
         </ul>
         <p>Cihazınızda güçlü bir ekran kilidi kullanmanızı, sistem güncellemelerini yüklemenizi ve yedek parolanızı güvenli bir yerde saklamanızı öneririz. Hiçbir yazılım veya saklama yöntemi mutlak güvenlik garantisi veremez.</p>
       </section>
@@ -245,7 +257,7 @@
     <div class="container">
       <p><strong>CepArşiv</strong> · SEU Studios</p>
       <p>İletişim: <a href="mailto:madebyseu@gmail.com">madebyseu@gmail.com</a></p>
-      <p>Son güncelleme: <time datetime="2026-12-07">7 Aralık 2026</time></p>
+      <p>Son güncelleme: <time datetime="2026-12-09">9 Aralık 2026</time></p>
     </div>
   </footer>
 </body>
